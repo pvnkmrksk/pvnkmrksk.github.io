@@ -5,7 +5,7 @@
     {
       "name": "Gantu",
       "nameKn": "ಗಂಟು",
-      "blurb": "I’m building tiny Bluetooth tags to follow insects beyond the lab. Hagalu runs on light; Irulu uses a button cell. I’m now testing the first assembled boards and how nearby phones relay their sightings.",
+      "blurb": "I’m building tiny Bluetooth tags to follow insects beyond the lab. Hagalu runs on light and Irulu uses a button cell. I’ve started testing the assembled boards and looking at what nearby phones pick up as I carry the tags outside.",
       "tags": [
         "Research hardware"
       ],
@@ -30,6 +30,48 @@
         "credit": "Pavan / Gantu · CC BY-SA 4.0",
         "gallery": [
           {
+            "title": "Trajectory replay",
+            "base": "assets/images/projects/gantu-walk",
+            "src": "assets/images/projects/gantu-walk-960.webp",
+            "fullSrc": "assets/images/projects/gantu-walk-full.webp",
+            "width": 960,
+            "height": 888,
+            "alt": "Four plots compare an archived route with replays at intervals of 20, 30 and 60 minutes. Distances are relative to the first recorded position.",
+            "label": "An archived tag route and three replays. With longer gaps between checks, some turns in the recorded route disappear.",
+            "credit": "Pavan / Gantu · CC BY-SA 4.0",
+            "preview": "plot",
+            "href": "https://pvnkmrksk.github.io/gantu-tag/lab-records/2026-11-22-find-my-polling.html",
+            "source": "https://pvnkmrksk.github.io/gantu-tag/lab-records/find-my-polling-routes.png"
+          },
+          {
+            "title": "On a fingertip",
+            "base": "assets/images/projects/gantu-fingertip",
+            "src": "assets/images/projects/gantu-fingertip-960.webp",
+            "fullSrc": "assets/images/projects/gantu-fingertip-full.webp",
+            "width": 960,
+            "height": 1280,
+            "alt": "A small green board with six gold photodiodes and a long wire antenna rests on a fingertip.",
+            "label": "A light-powered Hagalu tag on a fingertip.",
+            "credit": "Pavan / Gantu · CC BY-SA 4.0",
+            "position": "50% 60%"
+          },
+          {
+            "title": "Sightings dashboard",
+            "base": "assets/images/projects/gantu-sightings",
+            "src": "assets/images/projects/gantu-sightings-960.webp",
+            "fullSrc": "assets/images/projects/gantu-sightings-full.webp",
+            "width": 597,
+            "height": 531,
+            "alt": "The Gantumoote dashboard shows counters for 143 sightings in view and 220 saved, with Today selected.",
+            "label": "A cropped dashboard view from the first daylight walk. The counts show how many sightings were in view and how many had been saved.",
+            "credit": "Pavan / Gantu · CC BY-SA 4.0",
+            "preview": "screen",
+            "href": "https://pvnkmrksk.github.io/gantu-tag/",
+            "source": "https://raw.githubusercontent.com/pvnkmrksk/gantu-tag/main/docs/photos/walk_findmy_sightings_2026-11-20.jpg",
+            "srcset": "assets/images/projects/gantu-sightings-480.webp 480w, assets/images/projects/gantu-sightings-960.webp 597w",
+            "avifSrcset": "assets/images/projects/gantu-sightings-480.avif 480w, assets/images/projects/gantu-sightings-960.avif 597w"
+          },
+          {
             "src": "assets/images/projects/gantu-scale-960.webp",
             "srcset": "assets/images/projects/gantu-scale-480.webp 480w, assets/images/projects/gantu-scale-960.webp 900w",
             "avifSrcset": "assets/images/projects/gantu-scale-480.avif 480w, assets/images/projects/gantu-scale-960.avif 900w",
@@ -39,10 +81,13 @@
             "alt": "A small Gantu circuit board with a wire antenna rests on a digital balance displaying 0.242 grams.",
             "label": "A first Hagalu pilot on the balance during bench testing.",
             "href": "https://pvnkmrksk.github.io/gantu-tag/",
-            "credit": "Pavan / Gantu · CC BY-SA 4.0"
+            "credit": "Pavan / Gantu · CC BY-SA 4.0",
+            "title": "On the balance",
+            "position": "50% 68%"
           }
         ]
-      }
+      },
+      "repoLabel": "Design files"
     },
     {
       "name": "Rekkefly",

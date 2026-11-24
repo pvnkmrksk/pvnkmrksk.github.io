@@ -56,5 +56,25 @@
       "alt": "Original vertical Kutuhula frame of a hand holding a 3D-printed rock surface while powder reveals its relief.",
       "topic": "Archaeology, photogrammetry and fabrication"
     }
-  ]
+  ],
+  "bhavaChakra": {
+    "nameKn": "ಭಾವಚಕ್ರ",
+    "linkKn": "ಭಾವಚಕ್ರ ತೆರೆದು ನೋಡಿ",
+    "textKn": "ಭಾವನೆಗಳು, ದೇಹದಲ್ಲಿ ಅವುಗಳ ಅನುಭವ ಮತ್ತು ನವರಸಗಳಿಗಾಗಿ ಮೂರು ಚಕ್ರಗಳನ್ನು ಮಾಡಿದ್ದೇನೆ. ಪದವೊಂದನ್ನು ಒತ್ತಿದರೆ ಅದರ ಅರ್ಥ ಮತ್ತು ಅದಕ್ಕೆ ಹೊಂದುವ ಹಾಡುಗಳು ಸಿಗುತ್ತವೆ.",
+    "text": "Explore Kannada words for feelings, where we feel them in the body, and the nine rasas.",
+    "url": "https://bhava.kutuhula.in/#w=bhava",
+    "media": {
+      "base": "assets/images/projects/bhava-chakra",
+      "src": "assets/images/projects/bhava-chakra-960.webp",
+      "fullSrc": "assets/images/projects/bhava-chakra-full.webp",
+      "width": 960,
+      "height": 960,
+      "sizes": "(max-width: 520px) 210px, 230px",
+      "alt": "A circular wheel divided into seven colours, with Kannada words arranged in three concentric rings.",
+      "label": "The Kannada feeling wheel, with broad emotions at the centre and more specific words toward the edge.",
+      "source": "https://raw.githubusercontent.com/pvnkmrksk/bhavachakra/main/assets/bhava.png",
+      "href": "https://bhava.kutuhula.in/#w=bhava",
+      "credit": "Pavan · Source data: V. Krishna’s Alar (ODbL), via Rala, and Padakanaja, Government of Karnataka."
+    }
+  }
 }

@@ -93,6 +93,12 @@ export const mediaSlots = {
     credit: 'Pavan / Gantu · CC BY-SA 4.0',
     href: 'https://pvnkmrksk.github.io/gantu-tag/',
   },
+  'bhava-chakra': {
+    caption: 'The Kannada feeling wheel, with broad emotions at the centre and more specific words toward the edge.',
+    alt: 'A circular wheel divided into seven colours, with Kannada words arranged in three concentric rings.',
+    credit: 'Pavan · Source data: V. Krishna’s Alar (ODbL), via Rala, and Padakanaja, Government of Karnataka.',
+    href: 'https://bhava.kutuhula.in/#w=bhava',
+  },
   'tool-rekkefly': {
     caption: 'Rekkefly follows a tethered Bogong moth’s wings as it flies.',
     alt: 'A close tracking view of a tethered Bogong moth with coloured wing sectors and measurements.',

@@ -41,6 +41,8 @@ Reuse this workflow for project updates; the existing build, image preparer and 
 5. Run `npm run build`, `npm run check` and `npm run dev`. Review the first card on a laptop and phone, its image viewer, project links and category filters. Stop the preview when done.
 6. Review `git diff`, commit the intended source and derivatives, then push the reviewed commit to `master`. The workflow in `.github/workflows/pages.yml` rebuilds, checks and publishes it. Confirm the workflow succeeds and the public page shows the update.
 
+For a lead project's gallery, add entries to `media.gallery` with a short `title`, a caption in `label`, descriptive `alt` and the viewer's `href`. Use Gantu's chart, dashboard and photos as examples. The viewer supports Previous, Next and the arrow keys. Check that Escape returns focus to the image you opened, and that maps and diagrams retain their labels and attribution in the enlarged view. Use published figures or safe crops for location data. Bhava Chakra's compact Kannada card is in `data/kutuhula.json`, with its replacement image slot in `content/images/bhava-chakra/`.
+
 ## Edit the page
 
 - `data/`: text, project links, research, public events and the formal record.

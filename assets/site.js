@@ -75,12 +75,16 @@ document.querySelectorAll('a[href^="#"]').forEach(a=>a.addEventListener('click',
 }));
 // Show the current preview now; decoded full images are retained between opens.
 const dialog=document.querySelector('.image-dialog'),dialogImage=dialog.querySelector('img'),more=document.querySelector('#lightbox-more');
+const imageNavigation=dialog.querySelector('.lightbox-navigation');
+const imageCount=imageNavigation.querySelector('.lightbox-count');
+const imageFile=dialog.querySelector('#lightbox-file');
 const caption=document.querySelector('#lightbox-caption'),stage=document.createElement('div'),loading=document.createElement('span');
 stage.className='lightbox-stage';dialogImage.classList.add('lightbox-preview');
 dialogImage.before(stage);stage.append(dialogImage,loading);
 loading.className='lightbox-loading';loading.textContent='Loading image…';loading.setAttribute('role','status');loading.hidden=true;
 const lightboxLinks=[...document.querySelectorAll('[data-lightbox]')],decodedImages=new Map(),visiblePreviews=new Set();
 let lightboxTicket=0,fullImage=null,lastTrigger=null,idleTimer=0,idleFetching=false;
+let currentGallery=[],currentImageIndex=0;
 const ownPreview=a=>a.querySelector('img');
 const samePreview=(a,img)=>img?.complete&&img.naturalWidth>0&&(a.href===img.currentSrc||(!img.getAttribute('srcset')&&a.href===img.src));
 const fullEntry=(url,retry=false)=>{
@@ -111,32 +115,57 @@ const showFullImage=(image,ticket)=>{
   if(fullImage!==image){fullImage?.remove();fullImage=image;stage.append(image);}
   image.alt=dialogImage.alt;dialogImage.hidden=true;loading.hidden=true;stage.setAttribute('aria-busy','false');
 };
+const openImage=a=>{
+  const ticket=++lightboxTicket,img=ownPreview(a);
+  fullImage?.remove();fullImage=null;
+  imageNavigation.hidden=currentGallery.length<2;
+  imageCount.textContent=imageNavigation.hidden?'':`${currentImageIndex+1} of ${currentGallery.length}`;
+  imageFile.href=a.href;
+  caption.textContent=a.dataset.caption||img?.alt||'Image';
+  document.querySelector('#lightbox-credit').textContent=a.dataset.credit||'Pavan · CC BY-SA 4.0';
+  const previewSrc=img?.complete&&img.naturalWidth>0?(img.currentSrc||img.src):'';
+  dialogImage.hidden=!previewSrc;dialogImage.alt=a.dataset.alt||img?.alt||caption.textContent;
+  if(previewSrc&&dialogImage.src!==previewSrc)dialogImage.src=previewSrc;
+  if(img){dialogImage.width=img.naturalWidth||img.width;dialogImage.height=img.naturalHeight||img.height;}
+  loading.textContent='Loading image…';loading.hidden=!!previewSrc;
+  more.hidden=!a.dataset.more;if(a.dataset.more)more.href=a.dataset.more;
+  stage.setAttribute('aria-busy',String(!samePreview(a,img)));
+  if(!dialog.open)dialog.showModal();document.documentElement.classList.add('dialog-open');syncVideos();
+  if(samePreview(a,img)){stage.setAttribute('aria-busy','false');return;}
+  const entry=fullEntry(a.href,true);entry.image.fetchPriority='high';
+  if(entry.ready)showFullImage(entry.image,ticket);
+  else entry.promise.then(image=>{
+    if(image)showFullImage(image,ticket);
+    else if(dialog.open&&ticket===lightboxTicket){stage.setAttribute('aria-busy','false');loading.textContent='Image unavailable.';loading.hidden=!!previewSrc;}
+  });
+};
 lightboxLinks.forEach(a=>{
   a.addEventListener('pointerenter',()=>warmImage(a),{passive:true});
   a.addEventListener('focus',()=>warmImage(a));
   ownPreview(a)?.addEventListener('load',()=>{if(visiblePreviews.has(a))scheduleImageWarmup();});
   a.addEventListener('click',event=>{
     if(event.defaultPrevented||event.button!==0||event.metaKey||event.ctrlKey||event.shiftKey||event.altKey||typeof dialog.showModal!=='function')return;
-    event.preventDefault();cancelScroll();const ticket=++lightboxTicket,img=ownPreview(a);
-    lastTrigger=a;fullImage?.remove();fullImage=null;
-    caption.textContent=a.dataset.caption||img?.alt||'Image';
-    document.querySelector('#lightbox-credit').textContent=a.dataset.credit||'Pavan · CC BY-SA 4.0';
-    const previewSrc=img?.complete&&img.naturalWidth>0?(img.currentSrc||img.src):'';
-    dialogImage.hidden=!previewSrc;dialogImage.alt=a.dataset.alt||img?.alt||caption.textContent;
-    if(previewSrc&&dialogImage.src!==previewSrc)dialogImage.src=previewSrc;
-    if(img){dialogImage.width=img.naturalWidth||img.width;dialogImage.height=img.naturalHeight||img.height;}
-    loading.textContent='Loading image…';loading.hidden=!!previewSrc;
-    more.hidden=!a.dataset.more;if(a.dataset.more)more.href=a.dataset.more;
-    stage.setAttribute('aria-busy',String(!samePreview(a,img)));
-    if(!dialog.open)dialog.showModal();document.documentElement.classList.add('dialog-open');syncVideos();
-    if(samePreview(a,img)){stage.setAttribute('aria-busy','false');return;}
-    const entry=fullEntry(a.href,true);entry.image.fetchPriority='high';
-    if(entry.ready)showFullImage(entry.image,ticket);
-    else entry.promise.then(image=>{
-      if(image)showFullImage(image,ticket);
-      else if(dialog.open&&ticket===lightboxTicket){stage.setAttribute('aria-busy','false');loading.textContent='Image unavailable.';loading.hidden=!!previewSrc;}
-    });
+    event.preventDefault();cancelScroll();
+    lastTrigger=a;
+    const group=a.dataset.lightboxGroup;
+    currentGallery=group?lightboxLinks.filter(link=>link.dataset.lightboxGroup===group):[];
+    currentImageIndex=Math.max(0,currentGallery.indexOf(a));
+    openImage(a);
   });
+});
+const stepImage=step=>{
+  if(currentGallery.length<2)return;
+  currentImageIndex=(currentImageIndex+step+currentGallery.length)%currentGallery.length;
+  openImage(currentGallery[currentImageIndex]);
+};
+imageNavigation.querySelectorAll('button').forEach(button=>{
+  button.addEventListener('click',()=>stepImage(Number(button.dataset.lightboxStep)));
+});
+dialog.addEventListener('keydown',event=>{
+  if(currentGallery.length<2||event.altKey||event.metaKey||event.ctrlKey)return;
+  if(event.key!=='ArrowLeft'&&event.key!=='ArrowRight')return;
+  event.preventDefault();
+  stepImage(event.key==='ArrowLeft'?-1:1);
 });
 if(hasObserver){
   const imageObserver=new IntersectionObserver(entries=>{entries.forEach(e=>e.isIntersecting?visiblePreviews.add(e.target):visiblePreviews.delete(e.target));scheduleImageWarmup();},{threshold:.2});
