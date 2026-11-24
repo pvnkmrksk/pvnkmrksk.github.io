@@ -12,9 +12,9 @@
       "href": "#research"
     },
     {
-      "label": "A prototype",
-      "text": "I’m making a lightweight, open BLE tracking tag for insects. The board is still a prototype.",
-      "href": "#tools"
+      "label": "Gantu",
+      "text": "I’m testing the first Gantu insect-tracking tags, including a version powered by light.",
+      "href": "#tool-gantu"
     },
     {
       "label": "Teaching",

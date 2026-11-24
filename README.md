@@ -30,6 +30,17 @@ The first image in filename order becomes the lead. Use names such as `01-main.j
 
 The build uses Sharp to generate 480 px, 960 px and full-view images up to 1600 px wide, without enlarging small originals. It strips EXIF metadata. Source originals stay out of `dist/`; only generated images needed by the page are exported. The build never downloads remote media.
 
+## Add or feature a project
+
+Reuse this workflow for project updates; the existing build, image preparer and GitHub Pages pipeline handle the output.
+
+1. Edit the project in `data/tools.json`. `featured: true` puts it in the visible top tier; the array order controls reading order. Set `lead: true` on one featured project for a full-width opening card. Gantu is the current example. Update an existing entry rather than adding a duplicate.
+2. Use the public project README to check its name, links and current stage. Describe what you are making in first person. Keep early testing distinct from deployment, and include an actual project image with a source URL, caption and descriptive alt text.
+3. Add a matching image slot in `content/media.mjs` and the `toolSlots` mapping in `scripts/build.mjs`. The `content/images/tool-gantu/` drop folder is the Gantu example. Use the image workflow above for replacements; keep private inputs and review screenshots out of Git (`assets/raw/` and `qa/` are ignored).
+4. Update a matching `data/now.json` note when it would otherwise describe the old state. Link it to the tool card, such as `#tool-gantu`.
+5. Run `npm run build`, `npm run check` and `npm run dev`. Review the first card on a laptop and phone, its image viewer, project links and category filters. Stop the preview when done.
+6. Review `git diff`, commit the intended source and derivatives, then push the reviewed commit to `master`. The workflow in `.github/workflows/pages.yml` rebuilds, checks and publishes it. Confirm the workflow succeeds and the public page shows the update.
+
 ## Edit the page
 
 - `data/`: text, project links, research, public events and the formal record.

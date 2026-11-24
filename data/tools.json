@@ -3,6 +3,48 @@
   "profile": "https://github.com/pvnkmrksk",
   "tools": [
     {
+      "name": "Gantu",
+      "nameKn": "ಗಂಟು",
+      "blurb": "I’m building tiny Bluetooth tags to follow insects beyond the lab. Hagalu runs on light; Irulu uses a button cell. I’m now testing the first assembled boards and how nearby phones relay their sightings.",
+      "tags": [
+        "Research hardware"
+      ],
+      "repo": "https://github.com/pvnkmrksk/gantu-tag",
+      "demo": "https://pvnkmrksk.github.io/gantu-tag/",
+      "demoLabel": "Project notes",
+      "status": "Early hardware testing",
+      "featured": true,
+      "lead": true,
+      "source": "https://github.com/pvnkmrksk/gantu-tag/blob/main/README.md",
+      "media": {
+        "base": "assets/images/projects/gantu-panel",
+        "src": "assets/images/projects/gantu-panel-960.webp",
+        "fullSrc": "assets/images/projects/gantu-panel-full.webp",
+        "width": 960,
+        "height": 720,
+        "ratio": "4/3",
+        "alt": "A hand holds a green panel carrying small assembled Gantu circuit boards, with light-powered designs on the left and battery-powered designs on the right.",
+        "label": "The first assembled Gantu pilot panel: light-powered Hagalu tags and battery-powered Irulu tags.",
+        "source": "https://raw.githubusercontent.com/pvnkmrksk/gantu-tag/main/docs/photos/panel_assembled_2026-11-19.jpg",
+        "href": "https://pvnkmrksk.github.io/gantu-tag/",
+        "credit": "Pavan / Gantu · CC BY-SA 4.0",
+        "gallery": [
+          {
+            "src": "assets/images/projects/gantu-scale-960.webp",
+            "srcset": "assets/images/projects/gantu-scale-480.webp 480w, assets/images/projects/gantu-scale-960.webp 900w",
+            "avifSrcset": "assets/images/projects/gantu-scale-480.avif 480w, assets/images/projects/gantu-scale-960.avif 900w",
+            "fullSrc": "assets/images/projects/gantu-scale-full.webp",
+            "width": 900,
+            "height": 1200,
+            "alt": "A small Gantu circuit board with a wire antenna rests on a digital balance displaying 0.242 grams.",
+            "label": "A first Hagalu pilot on the balance during bench testing.",
+            "href": "https://pvnkmrksk.github.io/gantu-tag/",
+            "credit": "Pavan / Gantu · CC BY-SA 4.0"
+          }
+        ]
+      }
+    },
+    {
       "name": "Rekkefly",
       "blurb": "Real-time wing tracking for tethered insects, with desktop apps and Kinefly-compatible ZMQ output.",
       "tags": [
@@ -230,15 +272,6 @@
         "fullSrc": "assets/images/projects/aruco-full.webp"
       },
       "demo": "https://pvnkmrksk.github.io/aruco-laser-cutter-generator/"
-    },
-    {
-      "name": "BLE insect tracking tag",
-      "blurb": "I’m working on a lightweight BLE tag for tracking insects. The board design is still a prototype.",
-      "tags": [
-        "Research hardware"
-      ],
-      "status": "Prototype",
-      "featured": false
     },
     {
       "id": "classroom-agents",

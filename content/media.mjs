@@ -87,6 +87,12 @@ export const mediaSlots = {
     credit: 'Pavan / Rala; dictionary sources Alar and Padakanaja',
     href: 'https://rala.kutuhula.in/',
   },
+  'tool-gantu': {
+    caption: 'The first assembled Gantu pilot panel: light-powered Hagalu tags and battery-powered Irulu tags.',
+    alt: 'A hand holds a green panel carrying small assembled Gantu circuit boards, with light-powered designs on the left and battery-powered designs on the right.',
+    credit: 'Pavan / Gantu · CC BY-SA 4.0',
+    href: 'https://pvnkmrksk.github.io/gantu-tag/',
+  },
   'tool-rekkefly': {
     caption: 'Rekkefly follows a tethered Bogong moth’s wings as it flies.',
     alt: 'A close tracking view of a tethered Bogong moth with coloured wing sectors and measurements.',
